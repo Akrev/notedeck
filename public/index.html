@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoteDeck — заметки</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <span class="brand-name">Note<b>Deck</b></span>
+    </div>
+
+    <label class="search-box">
+      <span class="search-icon">⌕</span>
+      <input id="search" type="search" placeholder="Поиск по заметкам…  ( / )" autocomplete="off">
+    </label>
+
+    <div class="top-controls">
+      <select id="sort-select" class="select" title="Сортировка"></select>
+      <div id="accent-picker" class="accent-picker" title="Цвет акцента"></div>
+      <button id="layout-btn" class="icon-btn" type="button" title="Режим: плитки / список">▦</button>
+      <button id="stats-btn" class="icon-btn" type="button" title="Статистика (S)">▤</button>
+      <button id="export-btn" class="icon-btn" type="button" title="Скачать резервную копию">⭳</button>
+      <button id="import-btn" class="icon-btn" type="button" title="Загрузить резервную копию">⭱</button>
+      <button id="theme-btn" class="icon-btn" type="button" title="Тема (D)">☾</button>
+    </div>
+
+    <button id="new-note-btn" class="btn btn-primary" type="button">＋ Заметка <kbd>N</kbd></button>
+  </header>
+
+  <nav class="viewbar">
+    <div class="view-tabs">
+      <button class="tab is-active" type="button" data-view="active">Заметки <span id="count-active" class="pill">0</span></button>
+      <button class="tab" type="button" data-view="archived">Архив <span id="count-archived" class="pill">0</span></button>
+      <button class="tab" type="button" data-view="trashed">Корзина <span id="count-trashed" class="pill">0</span></button>
+    </div>
+    <button id="empty-trash-btn" class="btn btn-ghost hidden" type="button">Очистить корзину</button>
+    <div id="tag-cloud" class="tag-cloud"></div>
+  </nav>
+
+  <main class="content">
+    <section id="stats-panel" class="stats hidden"></section>
+    <section id="notes" class="notes grid-mode"></section>
+    <div id="empty-state" class="empty hidden">
+      <div class="empty-glyph">🗂</div>
+      <p>Здесь пока пусто. Нажмите <b>＋ Заметка</b> или клавишу <kbd>N</kbd>.</p>
+    </div>
+  </main>
+
+  <aside id="panel" class="panel hidden" aria-label="Редактор заметки">
+    <div class="panel-head">
+      <h2 id="panel-title">Новая заметка</h2>
+      <button id="panel-close" class="icon-btn" type="button" title="Закрыть (Esc)">✕</button>
+    </div>
+
+    <form id="note-form" autocomplete="off">
+      <input id="f-title" class="field" type="text" placeholder="Заголовок" maxlength="200">
+      <textarea id="f-body" class="field" rows="6" placeholder="Текст заметки…"></textarea>
+
+      <div class="field-row">
+        <input id="f-tags" class="field" type="text" placeholder="Теги, через запятую">
+        <input id="f-due" class="field field-date" type="date" title="Срок">
+      </div>
+
+      <div id="f-colors" class="color-row" title="Цвет заметки"></div>
+
+      <div class="todo-editor">
+        <input id="f-todo" class="field" type="text" placeholder="Пункт плана — Enter" maxlength="300">
+        <ul id="f-todos"></ul>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input id="f-files" type="file" multiple hidden>
+        <p>Перетащите фото или файлы сюда, или <button id="pick-files" class="linklike" type="button">выберите</button></p>
+        <div id="att-list" class="att-list"></div>
+      </div>
+
+      <div class="panel-actions">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <button id="panel-cancel" type="button" class="btn btn-ghost">Отмена</button>
+        <span class="draft-hint">черновик сохраняется сам</span>
+      </div>
+    </form>
+  </aside>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
