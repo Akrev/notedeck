@@ -3,6 +3,24 @@
 Веб-приложение для заметок: текст, фото и файлы, теги, план, сроки, архив и корзина.
 Стиль — «neon glass / cyberpunk». Данные хранятся на сервере в папке проекта (`data/notes.json`, `data/uploads/`).
 
+## Скриншоты
+
+Тёмная тема:
+
+![Тёмная тема](docs/screenshots/dark-main.png)
+
+Светлая тема:
+
+![Светлая тема](docs/screenshots/light-main.png)
+
+Панель создания заметки:
+
+![Панель создания](docs/screenshots/panel.png)
+
+Панель статистики:
+
+![Статистика](docs/screenshots/stats.png)
+
 ## Запуск
 
 ```bash
